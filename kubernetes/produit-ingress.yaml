@@ -1,0 +1,17 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: produit-ingress
+spec:
+  ingressClassName: nginx   # <- très important
+  rules:
+    - host: produit.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: produit-service
+                port:
+                  number: 80
